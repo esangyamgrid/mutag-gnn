@@ -1,0 +1,9 @@
+model: gat
+hidden_dim: 64
+heads: 4
+pooling: max
+lr: 0.001
+batch_size: 16
+epochs: 300
+dropout: 0.6
+scheduler: cosine

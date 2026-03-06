@@ -1,0 +1,11 @@
+batch_size: 16
+device: mps
+dropout: 0.6
+epochs: 200
+hidden_dim: 128
+lr: 0.001
+model: gcn
+pooling: mean
+scheduler: cosine
+seed: 42
+weight_decay: 0.001

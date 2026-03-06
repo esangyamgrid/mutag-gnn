@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mutagenicity Prediction using Graph Neural Networks</title>
+
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+<style>
+
+:root {
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --text:#1f2937;
+  --accent:#2563eb;
+  --border:#e5e7eb;
+}
+
+body.dark{
+  --bg:#0f172a;
+  --card:#1e293b;
+  --text:#e5e7eb;
+  --border:#334155;
+}
+
+body{
+  margin:0;
+  font-family:Inter,system-ui,Arial;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+header{
+  background:linear-gradient(120deg,#2563eb,#4f46e5);
+  color:white;
+  text-align:center;
+  padding:50px 20px;
+}
+
+header h1{
+  margin:0;
+  font-size:2.6rem;
+}
+
+nav{
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+}
+
+nav .nav-inner{
+  max-width:1100px;
+  margin:auto;
+  padding:10px;
+  display:flex;
+  gap:18px;
+}
+
+nav a{
+  text-decoration:none;
+  color:var(--text);
+}
+
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+section{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:25px;
+  margin-bottom:30px;
+}
+
+h2{
+  border-left:4px solid var(--accent);
+  padding-left:10px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+}
+
+th{
+  background:#f1f5f9;
+}
+
+.metric-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+}
+
+.metric{
+  background:#f1f5f9;
+  padding:15px;
+  border-radius:8px;
+  text-align:center;
+}
+
+.toggle{
+  position:fixed;
+  top:20px;
+  right:20px;
+  background:white;
+  border-radius:20px;
+  padding:6px 12px;
+  cursor:pointer;
+}
+
+.chart{
+  height:400px;
+}
+
+footer{
+  text-align:center;
+  padding:30px;
+  opacity:.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="toggle" onclick="toggleTheme()">🌙 Theme</div>
+
+<header>
+<h1>🧬 Mutagenicity Prediction using GNNs</h1>
+<p>GCN • GIN • GAT on the MUTAG Dataset</p>
+</header>
+
+<nav>
+<div class="nav-inner">
+<a href="#overview">Overview</a>
+<a href="#dataset">Dataset</a>
+<a href="#models">Models</a>
+<a href="#results">Results</a>
+<a href="#dashboard">Dashboard</a>
+<a href="#future">Future Work</a>
+</div>
+</nav>
+
+<main>
+
+<section id="overview">
+<h2>Project Overview</h2>
+
+<p>
+Mutagenicity refers to the ability of chemical compounds to cause mutations in DNA.
+Identifying mutagenic compounds is crucial in drug discovery, toxicology,
+and chemical safety assessment.
+</p>
+
+<div class="metric-grid">
+
+<div class="metric">
+<h3>188</h3>
+<p>Molecules</p>
+</div>
+
+<div class="metric">
+<h3>GIN</h3>
+<p>Best Model</p>
+</div>
+
+<div class="metric">
+<h3>~89%</h3>
+<p>Best Accuracy</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="dataset">
+
+<h2>MUTAG Dataset</h2>
+
+<table>
+
+<tr>
+<th>Property</th>
+<th>Description</th>
+</tr>
+
+<tr>
+<td>Dataset</td>
+<td>MUTAG</td>
+</tr>
+
+<tr>
+<td>Molecules</td>
+<td>188</td>
+</tr>
+
+<tr>
+<td>Classes</td>
+<td>Mutagenic / Non-Mutagenic</td>
+</tr>
+
+<tr>
+<td>Representation</td>
+<td>Molecular Graph</td>
+</tr>
+
+</table>
+
+</section>
+
+<section id="models">
+
+<h2>GNN Architectures</h2>
+
+<h3>Graph Convolutional Network (GCN)</h3>
+<p>Aggregates neighbor features using normalized graph convolutions.</p>
+
+<h3>Graph Isomorphism Network (GIN)</h3>
+<p>Uses MLP aggregators to achieve strong expressive power.</p>
+
+<h3>Graph Attention Network (GAT)</h3>
+<p>Introduces attention mechanisms to weight neighbor importance.</p>
+
+</section>
+
+<section id="results">
+
+<h2>Experimental Results</h2>
+
+<div id="accuracyChart" class="chart"></div>
+
+<table>
+
+<tr>
+<th>Model</th>
+<th>Accuracy</th>
+</tr>
+
+<tr>
+<td>GCN</td>
+<td>0.76</td>
+</tr>
+
+<tr>
+<td>GAT</td>
+<td>0.78</td>
+</tr>
+
+<tr>
+<td>GIN</td>
+<td><b>0.89</b></td>
+</tr>
+
+</table>
+
+</section>
+
+<section id="dashboard">
+
+<h2>Interactive Dashboard</h2>
+
+<p>
+A Streamlit dashboard was developed for visualizing molecular graphs
+and performing predictions on new SMILES datasets.
+</p>
+
+<ul>
+<li>Molecule Explorer</li>
+<li>Graph Visualization</li>
+<li>Prediction Confidence</li>
+<li>SMILES Dataset Upload</li>
+</ul>
+
+<img src="dashboard.png" width="100%" alt="Streamlit Dashboard Screenshot">
+
+</section>
+
+<section id="future">
+
+<h2>Future Work</h2>
+
+<ul>
+
+<li>Train on larger toxicity datasets</li>
+<li>Integrate molecular descriptors</li>
+<li>3D molecular structures</li>
+<li>Explainable AI for GNN predictions</li>
+<li>Deploy as web API</li>
+
+</ul>
+
+</section>
+
+</main>
+
+<footer>
+
+Mutagenicity Prediction using Graph Neural Networks • Project Blog
+
+</footer>
+
+<script>
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+}
+
+var data=[{
+x:["GCN","GAT","GIN"],
+y:[0.76,0.82,0.89],
+type:"bar",
+marker:{color:"#2563eb"}
+}];
+
+var layout={
+title:"Model Accuracy Comparison",
+yaxis:{title:"Accuracy"}
+};
+
+Plotly.newPlot("accuracyChart",data,layout);
+
+</script>
+
+</body>
+</html>
