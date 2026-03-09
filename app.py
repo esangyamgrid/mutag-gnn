@@ -25,33 +25,24 @@ st.title("Mutagenicity Predictor (Graph Neural Networks)")
 @st.cache_resource
 def load_model():
 
-    with open("experiments/best_result.json") as f:
-        data = json.load(f)
+    checkpoint = torch.load("experiments/best_model.pt", map_location="cpu")
 
-    config = data["config"]
+    config = checkpoint["config"]
 
     data_list, in_channels, num_classes = load_mutag_from_hf()
 
-    checkpoint = torch.load("experiments/best_model.pt", map_location=DEVICE)
-
-    hidden_dim = checkpoint["conv1.nn.0.weight"].shape[0]
-
-    config["hidden_dim"] = hidden_dim
-
     model = get_model(
-        config=config,
-        in_channels=in_channels,
-        num_classes=num_classes
+        config,
+        in_channels,
+        num_classes
     )
 
-    model.load_state_dict(checkpoint)
+    model.load_state_dict(checkpoint["model_state"])
 
     model.to(DEVICE)
     model.eval()
 
     return model, config, data_list
-
-
 model, config, data_list = load_model()
 # --------------------------------------------------
 # Sidebar navigation
